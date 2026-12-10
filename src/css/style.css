@@ -1,0 +1,33 @@
+/* Palette : crème #F5EFE6, blanc cassé #FAF7F2, doré #C9A24B, vert foncé #1F3D2B */
+.root-pane { -fx-background-color: #F5EFE6; }
+
+.sidebar { -fx-background-color: #1F3D2B; -fx-padding: 25 15 15 15; }
+.logo { -fx-text-fill: #C9A24B; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: "Georgia"; }
+.logo-sub { -fx-text-fill: #F5EFE6; -fx-font-size: 12px; -fx-padding: 0 0 25 0; }
+.menu-btn { -fx-background-color: transparent; -fx-text-fill: #FAF7F2; -fx-font-size: 15px; -fx-alignment: CENTER_LEFT; -fx-padding: 12 15; -fx-cursor: hand; }
+.menu-btn:hover { -fx-background-color: #2E5740; -fx-text-fill: #C9A24B; }
+
+.page { -fx-padding: 30; }
+.page-title { -fx-font-size: 28px; -fx-font-family: "Georgia"; -fx-text-fill: #1F3D2B; -fx-font-weight: bold; }
+
+.card { -fx-background-color: #FAF7F2; -fx-background-radius: 12; -fx-border-color: #C9A24B; -fx-border-radius: 12; -fx-border-width: 0 0 4 0; -fx-padding: 20; -fx-spacing: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0, 0, 2); }
+.card-title { -fx-text-fill: #6B5B3E; -fx-font-size: 14px; }
+.card-value { -fx-text-fill: #1F3D2B; -fx-font-size: 40px; -fx-font-weight: bold; }
+
+.form { -fx-background-color: #FAF7F2; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0, 0, 2); }
+.form .label { -fx-text-fill: #1F3D2B; }
+.prix { -fx-text-fill: #C9A24B; -fx-font-size: 18px; -fx-font-weight: bold; }
+
+.text-field, .combo-box, .date-picker { -fx-background-color: white; -fx-border-color: #D9CBB0; -fx-border-radius: 6; -fx-background-radius: 6; }
+.text-field:focused { -fx-border-color: #C9A24B; }
+
+.btn-primary { -fx-background-color: #1F3D2B; -fx-text-fill: #FAF7F2; -fx-background-radius: 6; -fx-cursor: hand; }
+.btn-primary:hover { -fx-background-color: #C9A24B; -fx-text-fill: #1F3D2B; }
+.btn-secondary { -fx-background-color: #E8DCC4; -fx-text-fill: #1F3D2B; -fx-background-radius: 6; -fx-cursor: hand; }
+.btn-danger { -fx-background-color: #9B2D2D; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand; }
+
+.table-view { -fx-background-color: #FAF7F2; -fx-border-color: #D9CBB0; }
+.table-view .column-header-background { -fx-background-color: #1F3D2B; }
+.table-view .column-header .label { -fx-text-fill: #C9A24B; -fx-font-weight: bold; }
+.table-row-cell:selected { -fx-background-color: #E8D9A8; }
+.table-row-cell:selected .text { -fx-fill: #1F3D2B; }

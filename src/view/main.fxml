@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="root" styleClass="root-pane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kaftanstudio.controller.MainController">
+   <left>
+      <VBox styleClass="sidebar" prefWidth="220" spacing="8">
+         <Label styleClass="logo" text="Kaftan Studio" />
+         <Label styleClass="logo-sub" text="Location de caftans" />
+         <Button styleClass="menu-btn" maxWidth="Infinity" onAction="#showDashboard" text="Dashboard" />
+         <Button styleClass="menu-btn" maxWidth="Infinity" onAction="#showCaftans" text="Caftans" />
+         <Button styleClass="menu-btn" maxWidth="Infinity" onAction="#showClients" text="Clientes" />
+         <Button styleClass="menu-btn" maxWidth="Infinity" onAction="#showReservations" text="Réservations" />
+      </VBox>
+   </left>
+</BorderPane>

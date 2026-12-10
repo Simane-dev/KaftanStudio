@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kaftanstudio.controller.ReservationController">
+   <Label styleClass="page-title" text="Réservations" />
+   <HBox spacing="20" VBox.vgrow="ALWAYS">
+      <TableView fx:id="table" HBox.hgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colClient" prefWidth="130" text="Cliente" />
+            <TableColumn fx:id="colCaftan" prefWidth="130" text="Caftan" />
+            <TableColumn fx:id="colDebut" prefWidth="90" text="Début" />
+            <TableColumn fx:id="colFin" prefWidth="90" text="Fin" />
+            <TableColumn fx:id="colPrix" prefWidth="90" text="Total (DH)" />
+            <TableColumn fx:id="colStatut" prefWidth="90" text="Statut" />
+         </columns>
+      </TableView>
+      <VBox spacing="10" styleClass="form" prefWidth="270">
+         <Label text="Cliente" />
+         <ComboBox fx:id="cbClient" maxWidth="Infinity" />
+         <Label text="Caftan" />
+         <ComboBox fx:id="cbCaftan" maxWidth="Infinity" />
+         <Label text="Date de début" />
+         <DatePicker fx:id="dpDebut" maxWidth="Infinity" />
+         <Label text="Date de fin" />
+         <DatePicker fx:id="dpFin" maxWidth="Infinity" />
+         <Label text="Prix total" />
+         <Label fx:id="lblPrixTotal" styleClass="prix" text="0 DH" />
+         <Button onAction="#handleReserver" styleClass="btn-primary" maxWidth="Infinity" text="Réserver" />
+         <Button onAction="#handleAnnuler" styleClass="btn-danger" maxWidth="Infinity" text="Annuler la réservation sélectionnée" />
+      </VBox>
+   </HBox>
+</VBox>

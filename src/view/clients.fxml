@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kaftanstudio.controller.ClientController">
+   <Label styleClass="page-title" text="Gestion des clientes" />
+   <TextField fx:id="tfRecherche" maxWidth="350" promptText="Rechercher par nom ou téléphone..." />
+   <HBox spacing="20" VBox.vgrow="ALWAYS">
+      <TableView fx:id="table" HBox.hgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colNom" prefWidth="180" text="Nom" />
+            <TableColumn fx:id="colTelephone" prefWidth="130" text="Téléphone" />
+            <TableColumn fx:id="colEmail" prefWidth="200" text="Email" />
+         </columns>
+      </TableView>
+      <VBox spacing="10" styleClass="form" prefWidth="260">
+         <Label text="Nom" />
+         <TextField fx:id="tfNom" />
+         <Label text="Téléphone" />
+         <TextField fx:id="tfTelephone" />
+         <Label text="Email" />
+         <TextField fx:id="tfEmail" />
+         <HBox spacing="8">
+            <Button onAction="#handleAjouter" styleClass="btn-primary" text="Ajouter" />
+            <Button onAction="#handleModifier" styleClass="btn-primary" text="Modifier" />
+         </HBox>
+         <HBox spacing="8">
+            <Button onAction="#handleSupprimer" styleClass="btn-danger" text="Supprimer" />
+            <Button onAction="#handleVider" styleClass="btn-secondary" text="Vider" />
+         </HBox>
+      </VBox>
+   </HBox>
+</VBox>

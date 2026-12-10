@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kaftanstudio.controller.CaftanController">
+   <Label styleClass="page-title" text="Catalogue des caftans" />
+   <TextField fx:id="tfRecherche" maxWidth="350" promptText="Rechercher par nom ou couleur..." />
+   <HBox spacing="20" VBox.vgrow="ALWAYS">
+      <TableView fx:id="table" HBox.hgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colPhoto" prefWidth="80" text="Photo" />
+            <TableColumn fx:id="colNom" prefWidth="150" text="Nom" />
+            <TableColumn fx:id="colCouleur" prefWidth="100" text="Couleur" />
+            <TableColumn fx:id="colTaille" prefWidth="70" text="Taille" />
+            <TableColumn fx:id="colPrix" prefWidth="110" text="Prix / jour (DH)" />
+         </columns>
+      </TableView>
+      <VBox spacing="10" styleClass="form" prefWidth="260">
+         <Label text="Nom" />
+         <TextField fx:id="tfNom" />
+         <Label text="Couleur" />
+         <TextField fx:id="tfCouleur" />
+         <Label text="Taille" />
+         <ComboBox fx:id="cbTaille" maxWidth="Infinity" />
+         <Label text="Prix par jour (DH)" />
+         <TextField fx:id="tfPrix" />
+         <ImageView fx:id="imgApercu" fitHeight="120" fitWidth="120" preserveRatio="true" />
+         <Button onAction="#handleChoisirPhoto" styleClass="btn-secondary" text="Choisir une photo" />
+         <HBox spacing="8">
+            <Button onAction="#handleAjouter" styleClass="btn-primary" text="Ajouter" />
+            <Button onAction="#handleModifier" styleClass="btn-primary" text="Modifier" />
+         </HBox>
+         <HBox spacing="8">
+            <Button onAction="#handleSupprimer" styleClass="btn-danger" text="Supprimer" />
+            <Button onAction="#handleVider" styleClass="btn-secondary" text="Vider" />
+         </HBox>
+      </VBox>
+   </HBox>
+</VBox>

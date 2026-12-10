@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="25" styleClass="page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kaftanstudio.controller.DashboardController">
+   <Label styleClass="page-title" text="Tableau de bord" />
+   <HBox spacing="20">
+      <VBox styleClass="card" prefWidth="200" prefHeight="130">
+         <Label styleClass="card-title" text="Caftans" />
+         <Label fx:id="lblCaftans" styleClass="card-value" text="0" />
+      </VBox>
+      <VBox styleClass="card" prefWidth="200" prefHeight="130">
+         <Label styleClass="card-title" text="Clientes" />
+         <Label fx:id="lblClients" styleClass="card-value" text="0" />
+      </VBox>
+      <VBox styleClass="card" prefWidth="200" prefHeight="130">
+         <Label styleClass="card-title" text="Réservations" />
+         <Label fx:id="lblReservations" styleClass="card-value" text="0" />
+      </VBox>
+      <VBox styleClass="card" prefWidth="200" prefHeight="130">
+         <Label styleClass="card-title" text="Caftans disponibles" />
+         <Label fx:id="lblDisponibles" styleClass="card-value" text="0" />
+      </VBox>
+   </HBox>
+</VBox>
