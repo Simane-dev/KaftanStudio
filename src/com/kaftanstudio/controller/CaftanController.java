@@ -6,9 +6,9 @@ import com.kaftanstudio.model.Caftan;
 import com.kaftanstudio.util.Alerts;
 
 import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
+
 import java.sql.SQLException;
+import java.util.concurrent.TimeUnit;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -21,7 +21,6 @@ import javafx.stage.FileChooser;
 public class CaftanController {
 
     @FXML private TableView<Caftan> table;
-
     @FXML private TableColumn<Caftan, String> colPhoto;
     @FXML private TableColumn<Caftan, String> colNom;
     @FXML private TableColumn<Caftan, String> colCouleur;
@@ -42,18 +41,23 @@ public class CaftanController {
     @FXML
     public void initialize() {
 
-        // Adapter les colonnes à la largeur du tableau
         table.setColumnResizePolicy(
-        		TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
+            TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         );
 
-        colPhoto.setMinWidth(45);
+        table.setRowFactory(_ -> {
+            TableRow<Caftan> row = new TableRow<>();
+            row.setPrefHeight(75);
+            return row;
+        });
+
+        colPhoto.setMinWidth(55);
         colNom.setMinWidth(65);
         colCouleur.setMinWidth(60);
         colTaille.setMinWidth(45);
         colPrix.setMinWidth(65);
 
-        colPhoto.setPrefWidth(65);
+        colPhoto.setPrefWidth(75);
         colNom.setPrefWidth(120);
         colCouleur.setPrefWidth(85);
         colTaille.setPrefWidth(60);
@@ -83,85 +87,236 @@ public class CaftanController {
             new PropertyValueFactory<>("image")
         );
 
-        // Affichage des photos
         colPhoto.setCellFactory(_ -> new TableCell<Caftan, String>() {
 
-            private final ImageView iv = new ImageView();
+            private final ImageView imageView = new ImageView();
 
             {
-                iv.setFitWidth(50);
-                iv.setFitHeight(60);
-                iv.setPreserveRatio(true);
-                iv.setSmooth(true);
+                imageView.setFitWidth(55);
+                imageView.setFitHeight(65);
+                imageView.setPreserveRatio(true);
+                imageView.setSmooth(true);
             }
 
             @Override
             protected void updateItem(String nomImage, boolean empty) {
-
                 super.updateItem(nomImage, empty);
 
-                if (empty || nomImage == null || nomImage.isEmpty()) {
-                    iv.setImage(null);
+                if (empty || nomImage == null || nomImage.isBlank()) {
+                    imageView.setImage(null);
                     setGraphic(null);
                     return;
                 }
 
-                Image img = charger(nomImage);
+                Image image = charger(nomImage);
 
-                if (img == null) {
-                    iv.setImage(null);
+                if (image == null) {
+                    imageView.setImage(null);
                     setGraphic(null);
                 } else {
-                    iv.setImage(img);
-                    setGraphic(iv);
+                    imageView.setImage(image);
+                    setGraphic(imageView);
                 }
             }
         });
 
-        // Sélection d'un caftan
         table.getSelectionModel()
-             .selectedItemProperty()
-             .addListener((_, _, c) -> {
+            .selectedItemProperty()
+            .addListener((_, _, caftan) -> {
 
-            if (c == null) {
-                return;
-            }
+                if (caftan == null) return;
 
-            tfNom.setText(c.getNom());
-            tfCouleur.setText(c.getCouleur());
-            cbTaille.setValue(c.getTaille());
-            tfPrix.setText(String.valueOf(c.getPrixJour()));
+                tfNom.setText(caftan.getNom());
+                tfCouleur.setText(caftan.getCouleur());
+                cbTaille.setValue(caftan.getTaille());
+                tfPrix.setText(String.valueOf(caftan.getPrixJour()));
 
-            imageChoisie = c.getImage();
-            imgApercu.setImage(charger(imageChoisie));
-        });
+                imageChoisie = caftan.getImage();
 
-        // Recherche automatique
-        tfRecherche.textProperty()
-                   .addListener((_, _, _) -> rafraichir());
+                imgApercu.setImage(charger(imageChoisie));
+                imgApercu.setVisible(true);
+                imgApercu.setManaged(true);
+            });
+
+        tfRecherche.textProperty().addListener(
+            (_, _, _) -> rafraichir()
+        );
 
         rafraichir();
     }
 
     private Image charger(String nomImage) {
 
-        if (nomImage == null || nomImage.isEmpty()) {
+        if (nomImage == null || nomImage.isBlank()) {
             return null;
         }
 
-        File f = new File("images/" + nomImage);
+        File fichier = new File("images", nomImage);
 
-        if (!f.exists()) {
+        if (!fichier.exists()) {
+            System.out.println(
+                "Image introuvable : " + fichier.getAbsolutePath()
+            );
             return null;
         }
 
-        return new Image(f.toURI().toString());
+        Image image = new Image(
+            fichier.toURI().toString(),
+            false
+        );
+
+        if (image.isError()) {
+            System.out.println(
+                "Erreur image [" + nomImage + "] : "
+                + image.getException()
+            );
+            return null;
+        }
+
+        System.out.println(
+            "Image chargée : " + nomImage
+            + " | " + image.getWidth()
+            + " x " + image.getHeight()
+        );
+
+        return image;
+    }
+
+    // Conversion automatique vers PNG avec ImageMagick
+
+private File convertirVersPng(File source) throws Exception {
+
+    File dossierImages = new File("images");
+
+    if (!dossierImages.exists()) {
+        dossierImages.mkdirs();
+    }
+
+    String nom = source.getName();
+    int extension = nom.lastIndexOf('.');
+
+    String nomSansExtension = extension > 0
+        ? nom.substring(0, extension)
+        : nom;
+
+    File destination = new File(
+        dossierImages,
+        nomSansExtension + "_converted.png"
+    );
+
+    ProcessBuilder builder = new ProcessBuilder(
+        "C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe",
+        source.getAbsolutePath(),
+        "-auto-orient",
+        destination.getAbsolutePath()
+    );
+
+    builder.redirectErrorStream(true);
+    builder.redirectOutput(ProcessBuilder.Redirect.DISCARD);
+
+    Process process = builder.start();
+
+    boolean termine = process.waitFor(60, TimeUnit.SECONDS);
+
+    if (!termine) {
+        process.destroyForcibly();
+        throw new Exception("La conversion a dépassé 60 secondes.");
+    }
+
+    if (process.exitValue() != 0
+            || !destination.exists()
+            || destination.length() == 0) {
+
+        throw new Exception(
+            "ImageMagick n'a pas pu convertir cette image."
+        );
+    }
+
+    return destination;
+}
+
+
+    @FXML
+    private void handleChoisirPhoto() {
+
+        File dossierImages = new File("images");
+
+        if (!dossierImages.exists()) {
+            dossierImages.mkdirs();
+        }
+
+        FileChooser chooser = new FileChooser();
+
+        chooser.setTitle("Choisir une photo du caftan");
+
+        chooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter(
+                "Toutes les images",
+                "*.*"
+            )
+        );
+
+        chooser.setInitialDirectory(dossierImages);
+
+        File fichier = chooser.showOpenDialog(
+            imgApercu.getScene().getWindow()
+        );
+
+        if (fichier == null) {
+            return;
+        }
+
+        try {
+
+            File imageConvertie = convertirVersPng(fichier);
+
+            Image image = new Image(
+                imageConvertie.toURI().toString(),
+                false
+            );
+
+            if (image.isError() || image.getWidth() <= 0) {
+                throw new Exception("Impossible de charger l'image convertie.");
+            }
+
+            imageChoisie = imageConvertie.getName();
+
+            imgApercu.setImage(null);
+            imgApercu.setImage(image);
+
+            imgApercu.setFitWidth(180);
+            imgApercu.setFitHeight(180);
+            imgApercu.setPreserveRatio(true);
+
+            imgApercu.setVisible(true);
+            imgApercu.setManaged(true);
+            imgApercu.setOpacity(1);
+            imgApercu.toFront();
+
+            System.out.println(
+                "Photo sélectionnée : "
+                + imageConvertie.getAbsolutePath()
+            );
+
+            System.out.println(
+                "Dimensions : "
+                + image.getWidth() + " x " + image.getHeight()
+            );
+
+        } catch (Exception e) {
+
+            Alerts.erreur(
+                "Erreur lors du chargement de la photo : "
+                + e.getMessage()
+            );
+
+            e.printStackTrace();
+        }
     }
 
     private void rafraichir() {
 
         try {
-
             table.setItems(
                 FXCollections.observableArrayList(
                     dao.rechercher(tfRecherche.getText())
@@ -169,49 +324,9 @@ public class CaftanController {
             );
 
         } catch (SQLException e) {
-
             Alerts.erreur(
                 "Erreur base de données : " + e.getMessage()
             );
-        }
-    }
-
-    @FXML
-    private void handleChoisirPhoto() {
-
-        FileChooser fc = new FileChooser();
-
-        fc.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter(
-                "Images", "*.png", "*.jpg", "*.jpeg"
-            )
-        );
-
-        File f = fc.showOpenDialog(table.getScene().getWindow());
-
-        if (f == null) {
-            return;
-        }
-
-        try {
-
-            File dossier = new File("images");
-            dossier.mkdirs();
-
-            File dest = new File(dossier, f.getName());
-
-            Files.copy(
-                f.toPath(),
-                dest.toPath(),
-                StandardCopyOption.REPLACE_EXISTING
-            );
-
-            imageChoisie = f.getName();
-            imgApercu.setImage(charger(imageChoisie));
-
-        } catch (Exception e) {
-
-            Alerts.erreur("Impossible de copier la photo.");
         }
     }
 
@@ -229,17 +344,14 @@ public class CaftanController {
         double prix;
 
         try {
-
             prix = Double.parseDouble(tfPrix.getText().trim());
 
         } catch (NumberFormatException e) {
-
             Alerts.erreur("Le prix doit être un nombre.");
             return null;
         }
 
         if (prix <= 0) {
-
             Alerts.erreur("Le prix doit être positif.");
             return null;
         }
@@ -257,20 +369,16 @@ public class CaftanController {
     @FXML
     private void handleAjouter() {
 
-        Caftan c = lireFormulaire(0);
+        Caftan caftan = lireFormulaire(0);
 
-        if (c == null) {
-            return;
-        }
+        if (caftan == null) return;
 
         try {
-
-            dao.ajouter(c);
+            dao.ajouter(caftan);
             rafraichir();
             handleVider();
 
         } catch (SQLException e) {
-
             Alerts.erreur("Erreur : " + e.getMessage());
         }
     }
@@ -278,27 +386,23 @@ public class CaftanController {
     @FXML
     private void handleModifier() {
 
-        Caftan sel = table.getSelectionModel().getSelectedItem();
+        Caftan selection = table.getSelectionModel().getSelectedItem();
 
-        if (sel == null) {
-
+        if (selection == null) {
             Alerts.erreur("Sélectionnez un caftan.");
             return;
         }
 
-        Caftan c = lireFormulaire(sel.getId());
+        Caftan caftan = lireFormulaire(selection.getId());
 
-        if (c == null) {
-            return;
-        }
+        if (caftan == null) return;
 
         try {
-
-            dao.modifier(c);
+            dao.modifier(caftan);
             rafraichir();
+            handleVider();
 
         } catch (SQLException e) {
-
             Alerts.erreur("Erreur : " + e.getMessage());
         }
     }
@@ -306,26 +410,24 @@ public class CaftanController {
     @FXML
     private void handleSupprimer() {
 
-        Caftan sel = table.getSelectionModel().getSelectedItem();
+        Caftan selection = table.getSelectionModel().getSelectedItem();
 
-        if (sel == null) {
-
+        if (selection == null) {
             Alerts.erreur("Sélectionnez un caftan.");
             return;
         }
 
-        if (!Alerts.confirmer("Supprimer " + sel.getNom() + " ?")) {
+        if (!Alerts.confirmer(
+                "Supprimer " + selection.getNom() + " ?")) {
             return;
         }
 
         try {
-
-            dao.supprimer(sel.getId());
+            dao.supprimer(selection.getId());
             rafraichir();
             handleVider();
 
         } catch (SQLException e) {
-
             Alerts.erreur(
                 "Impossible : des réservations existent pour ce caftan."
             );
@@ -340,9 +442,11 @@ public class CaftanController {
         tfPrix.clear();
 
         cbTaille.setValue(null);
+        imageChoisie = null;
 
         imgApercu.setImage(null);
-        imageChoisie = null;
+        imgApercu.setVisible(true);
+        imgApercu.setManaged(true);
 
         table.getSelectionModel().clearSelection();
     }

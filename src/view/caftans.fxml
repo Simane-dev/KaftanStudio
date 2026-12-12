@@ -136,9 +136,12 @@
                               styleClass="photo-section">
 
                             <ImageView fx:id="imgApercu"
-                                       fitHeight="125"
-                                       fitWidth="145"
-                                       preserveRatio="true"/>
+							           fitHeight="150"
+							           fitWidth="180"
+							           preserveRatio="true"
+							           smooth="true"
+							           visible="true"
+							           managed="true"/>
 
                             <Button onAction="#handleChoisirPhoto"
                                     styleClass="btn-secondary"
