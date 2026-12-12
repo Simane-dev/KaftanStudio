@@ -1,3 +1,4 @@
+
 package com.kaftanstudio;
 
 import javafx.application.Application;
