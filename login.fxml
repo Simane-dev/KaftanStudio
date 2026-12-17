@@ -5,33 +5,35 @@
 
 <StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.kaftanstudio.controller.AuthController"
-           styleClass="auth-root">
+           stylesheets="@../css/style.css"
+           styleClass="auth-root"
+           style="-fx-background-color: #F5EFE6;">
     <VBox maxWidth="410" spacing="13" styleClass="auth-card">
         <padding>
             <Insets top="32" right="36" bottom="30" left="36"/>
         </padding>
 
         <VBox spacing="4" styleClass="auth-brand">
-            <Label text="KAFTAN" styleClass="auth-logo"/>
-            <Label text="S T U D I O" styleClass="auth-subtitle"/>
+            <Label text="KAFTAN" styleClass="auth-logo" style="-fx-text-fill: #1F3D2B;"/>
+            <Label text="S T U D I O" styleClass="auth-subtitle" style="-fx-text-fill: #C9A24B;"/>
             <Label text="LOCATION DE CAFTANS" styleClass="auth-brand-caption"/>
         </VBox>
 
         <Separator styleClass="auth-separator"/>
 
         <Label fx:id="lblTitre" text="Connexion administrateur"
-               styleClass="auth-title" wrapText="true"/>
+               styleClass="auth-title" wrapText="true" style="-fx-text-fill: #1F3D2B;"/>
         <Label fx:id="lblInfo" text="Connectez-vous pour accéder à votre espace de gestion."
                styleClass="auth-info" wrapText="true"/>
 
         <VBox spacing="6">
-            <Label text="Adresse e-mail" styleClass="auth-label"/>
+            <Label text="Adresse e-mail" styleClass="auth-label" style="-fx-text-fill: #1F3D2B;"/>
             <TextField fx:id="tfEmail" promptText="admin@exemple.com"
                        styleClass="auth-field"/>
         </VBox>
 
         <VBox spacing="6">
-            <Label text="Mot de passe" styleClass="auth-label"/>
+            <Label text="Mot de passe" styleClass="auth-label" style="-fx-text-fill: #1F3D2B;"/>
             <PasswordField fx:id="pfPassword" promptText="Votre mot de passe"
                            styleClass="auth-field"/>
         </VBox>
@@ -40,16 +42,18 @@
                        visible="false" managed="false" styleClass="auth-field"/>
 
         <Button fx:id="btnAction" text="Se connecter" onAction="#handleAction"
-                maxWidth="Infinity" styleClass="auth-button"/>
+                maxWidth="Infinity" styleClass="auth-button"
+                style="-fx-background-color: #1F3D2B; -fx-text-fill: #FAF7F2;"/>
 
         <Hyperlink fx:id="linkForgot" text="Mot de passe oublié ?"
-                   onAction="#ouvrirRecuperation" styleClass="auth-link"/>
+                   onAction="#ouvrirRecuperation" styleClass="auth-link"
+                   style="-fx-text-fill: #80652D;"/>
 
         <Hyperlink fx:id="linkCreateSecond" text="Créer le deuxième compte administrateur"
                    onAction="#ouvrirCreationDeuxieme" visible="false" managed="false"
                    styleClass="auth-link"/>
 
         <Label text="ESPACE ADMINISTRATION SÉCURISÉ"
-               styleClass="auth-footer"/>
+               styleClass="auth-footer" style="-fx-text-fill: #9B7937;"/>
     </VBox>
 </StackPane>
