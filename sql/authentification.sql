@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS utilisateur (
   tentatives_code INT NOT NULL DEFAULT 0,
   date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+

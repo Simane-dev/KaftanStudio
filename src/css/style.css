@@ -460,53 +460,94 @@
     -fx-max-width: 270px;
 }
 
+/* =========================================
+   AUTHENTIFICATION - THEME KAFTAN STUDIO
+   ========================================= */
+
 .auth-root {
-    -fx-background-color: linear-gradient(to bottom right, #f6eee9, #eadbd2);
+    -fx-background-color: #F5EFE6;
+    -fx-font-family: "Segoe UI";
 }
+
 .auth-card {
-    -fx-background-color: white;
+    -fx-background-color: #FAF7F2;
     -fx-background-radius: 18;
-    -fx-effect: dropshadow(gaussian, rgba(70, 45, 35, 0.16), 24, 0.15, 0, 7);
+    -fx-border-color: #E7DED1;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(31, 61, 43, 0.12), 20, 0.15, 0, 5);
 }
+
 .auth-logo {
-    -fx-font-size: 27px;
+    -fx-font-size: 29px;
     -fx-font-weight: bold;
-    -fx-text-fill: #704638;
+    -fx-text-fill: #1F3D2B;
     -fx-alignment: center;
 }
+
 .auth-subtitle {
-    -fx-font-size: 10px;
-    -fx-text-fill: #a17d6d;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C9A24B;
     -fx-alignment: center;
 }
+
 .auth-title {
-    -fx-font-size: 20px;
+    -fx-font-size: 21px;
     -fx-font-weight: bold;
-    -fx-text-fill: #49352e;
+    -fx-text-fill: #1F3D2B;
 }
-.auth-info { -fx-text-fill: #806e66; }
+
+.auth-info {
+    -fx-text-fill: #77736C;
+    -fx-font-size: 12px;
+}
+
 .auth-label {
     -fx-font-weight: bold;
-    -fx-text-fill: #5c463d;
+    -fx-text-fill: #1F3D2B;
+    -fx-font-size: 12px;
 }
+
 .auth-field {
-    -fx-background-color: #faf7f5;
-    -fx-border-color: #e5d8d1;
+    -fx-background-color: white;
+    -fx-border-color: #E7DED1;
     -fx-border-radius: 7;
     -fx-background-radius: 7;
     -fx-padding: 11;
+    -fx-text-fill: #383832;
 }
+
+.auth-field:focused {
+    -fx-border-color: #C9A24B;
+    -fx-border-width: 1.5;
+}
+
 .auth-button {
-    -fx-background-color: #805545;
-    -fx-text-fill: white;
+    -fx-background-color: #1F3D2B;
+    -fx-text-fill: #FAF7F2;
     -fx-font-weight: bold;
     -fx-background-radius: 8;
     -fx-padding: 12;
+    -fx-cursor: hand;
 }
-.auth-button:hover { -fx-background-color: #694536; }
-.auth-secondary {
-    -fx-background-color: #eadbd2;
-    -fx-text-fill: #5c4035;
-    -fx-background-radius: 8;
-    -fx-padding: 10;
+
+.auth-button:hover {
+    -fx-background-color: #31543B;
 }
+
+.auth-button:pressed {
+    -fx-background-color: #142B1D;
+}
+
+.auth-link {
+    -fx-text-fill: #80652D;
+    -fx-underline: false;
+    -fx-border-color: transparent;
+}
+
+.auth-link:hover {
+    -fx-text-fill: #1F3D2B;
+    -fx-underline: true;
+}
+
