@@ -465,8 +465,13 @@
    Palette identique au reste de l'application
    ========================================= */
 
+
+/* =========================================
+   AUTHENTIFICATION - PALETTE KAFTANSTUDIO
+   ========================================= */
+
 .auth-root {
-    -fx-background-color: linear-gradient(to bottom right, #F5EFE6, #E8DFD2);
+    -fx-background-color: #F5EFE6;
     -fx-padding: 24;
 }
 
@@ -476,33 +481,28 @@
     -fx-border-color: #E7DED1;
     -fx-border-radius: 14;
     -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, #00000018, 22, 0.12, 0, 6);
+    -fx-effect: dropshadow(gaussian, #00000020, 18, 0.12, 0, 5);
 }
 
 .auth-brand {
     -fx-alignment: CENTER;
-    -fx-padding: 2 0 5 0;
 }
 
 .auth-logo {
     -fx-font-size: 29px;
     -fx-font-weight: bold;
     -fx-text-fill: #1F3D2B;
-    -fx-alignment: CENTER;
 }
 
 .auth-subtitle {
     -fx-font-size: 11px;
     -fx-font-weight: bold;
     -fx-text-fill: #C9A24B;
-    -fx-alignment: CENTER;
 }
 
 .auth-brand-caption {
     -fx-font-size: 9px;
-    -fx-font-weight: bold;
     -fx-text-fill: #77736C;
-    -fx-alignment: CENTER;
 }
 
 .auth-separator {
@@ -527,8 +527,8 @@
 }
 
 .auth-field {
-    -fx-background-color: white;
-    -fx-border-color: #DCD2C4;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E7DED1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 11;
@@ -560,10 +560,8 @@
 
 .auth-link {
     -fx-text-fill: #80652D;
-    -fx-border-color: transparent;
     -fx-underline: true;
     -fx-font-size: 11px;
-    -fx-padding: 3;
 }
 
 .auth-link:hover {
@@ -574,5 +572,4 @@
     -fx-text-fill: #9B7937;
     -fx-font-size: 9px;
     -fx-font-weight: bold;
-    -fx-alignment: CENTER;
 }
