@@ -1,0 +1,136 @@
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true"
+            fitToHeight="false"
+            styleClass="dashboard-scroll"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kaftanstudio.controller.DashboardController">
+
+    <content>
+
+        <VBox styleClass="page" spacing="25">
+
+            <VBox spacing="7">
+
+                <Label text="Tableau de bord"
+                       styleClass="dashboard-title"/>
+
+                <Label text="Bienvenue dans votre espace de gestion Kaftan Studio."
+                       styleClass="dashboard-subtitle"/>
+
+            </VBox>
+
+            <Separator styleClass="dashboard-separator"/>
+
+            <VBox spacing="15">
+
+                <Label text="VUE D'ENSEMBLE"
+                       styleClass="section-title"/>
+
+                <FlowPane hgap="18"
+                          vgap="18"
+                          prefWrapLength="950"
+                          maxWidth="Infinity"
+                          styleClass="stats-container">
+
+                    <VBox styleClass="stat-card"
+                          prefWidth="220"
+                          minWidth="180"
+                          prefHeight="155"
+                          minHeight="155"
+                          spacing="12">
+
+                        <Label text="COLLECTION"
+                               styleClass="stat-category"/>
+
+                        <Label fx:id="lblCaftans"
+                               text="0"
+                               styleClass="stat-value"/>
+
+                        <Label text="Total des caftans"
+                               styleClass="stat-description"/>
+
+                    </VBox>
+
+                    <VBox styleClass="stat-card"
+                          prefWidth="220"
+                          minWidth="180"
+                          prefHeight="155"
+                          minHeight="155"
+                          spacing="12">
+
+                        <Label text="CLIENTÈLE"
+                               styleClass="stat-category"/>
+
+                        <Label fx:id="lblClients"
+                               text="0"
+                               styleClass="stat-value"/>
+
+                        <Label text="Clients enregistrés"
+                               styleClass="stat-description"/>
+
+                    </VBox>
+
+                    <VBox styleClass="stat-card"
+                          prefWidth="220"
+                          minWidth="180"
+                          prefHeight="155"
+                          minHeight="155"
+                          spacing="12">
+
+                        <Label text="LOCATION"
+                               styleClass="stat-category"/>
+
+                        <Label fx:id="lblReservations"
+                               text="0"
+                               styleClass="stat-value"/>
+
+                        <Label text="Réservations totales"
+                               styleClass="stat-description"/>
+
+                    </VBox>
+
+                    <VBox styleClass="stat-card"
+                          prefWidth="220"
+                          minWidth="180"
+                          prefHeight="155"
+                          minHeight="155"
+                          spacing="12">
+
+                        <Label text="DISPONIBILITÉ"
+                               styleClass="stat-category"/>
+
+                        <Label fx:id="lblDisponibles"
+                               text="0"
+                               styleClass="stat-value"/>
+
+                        <Label text="Caftans disponibles"
+                               styleClass="stat-description"/>
+
+                    </VBox>
+
+                </FlowPane>
+
+            </VBox>
+
+            <VBox styleClass="dashboard-welcome"
+                  spacing="8">
+
+                <Label text="L'élégance au cœur de votre gestion"
+                       styleClass="welcome-title"/>
+
+                <Label text="Gérez votre collection, vos clients et vos réservations depuis un seul espace."
+                       styleClass="welcome-description"
+                       wrapText="true"/>
+
+            </VBox>
+
+        </VBox>
+
+    </content>
+
+</ScrollPane>

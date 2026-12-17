@@ -1,0 +1,70 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="root"
+            styleClass="root-pane"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kaftanstudio.controller.MainController">
+
+    <left>
+        <VBox styleClass="sidebar"
+              prefWidth="245"
+              minWidth="200"
+              maxWidth="260"
+              spacing="12">
+
+            <!-- BRAND -->
+            <VBox spacing="8" styleClass="brand-section">
+                <Label text="KAFTAN"
+                       styleClass="logo"/>
+
+                <Label text="S T U D I O"
+                       styleClass="logo-sub"/>
+
+                <Label text="Location de caftans"
+                       styleClass="brand-description"/>
+            </VBox>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <Label text="MENU PRINCIPAL"
+                   styleClass="sidebar-caption"/>
+
+            <!-- NAVIGATION -->
+            <Button text="Tableau de bord"
+                    styleClass="menu-btn"
+                    maxWidth="Infinity"
+                    onAction="#showDashboard"/>
+
+            <Button text="Caftans"
+                    styleClass="menu-btn"
+                    maxWidth="Infinity"
+                    onAction="#showCaftans"/>
+
+            <Button text="Clients"
+                    styleClass="menu-btn"
+                    maxWidth="Infinity"
+                    onAction="#showClients"/>
+
+            <Button text="Réservations"
+                    styleClass="menu-btn"
+                    maxWidth="Infinity"
+                    onAction="#showReservations"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- FOOTER -->
+            <Separator styleClass="sidebar-separator"/>
+
+            <Label text="KAFTAN STUDIO"
+                   styleClass="sidebar-footer"/>
+
+            <Label text="Gestion de location"
+                   styleClass="sidebar-footer-sub"/>
+
+        </VBox>
+    </left>
+
+</BorderPane>
