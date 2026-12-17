@@ -551,3 +551,15 @@
     -fx-underline: true;
 }
 
+.logout-button {
+    -fx-background-color: #8B2635;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #A83245;
+}

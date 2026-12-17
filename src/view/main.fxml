@@ -54,6 +54,12 @@
                     onAction="#showReservations"/>
 
             <Region VBox.vgrow="ALWAYS"/>
+            
+            <Button
+				    fx:id="logoutButton"
+				    text="Se déconnecter"
+				    onAction="#handleLogout"
+				    styleClass="logout-button"/>
 
             <!-- FOOTER -->
             <Separator styleClass="sidebar-separator"/>
