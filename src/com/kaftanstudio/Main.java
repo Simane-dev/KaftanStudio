@@ -14,17 +14,17 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        URL fxmlURL = getClass().getResource("/view/main.fxml");
+        URL fxmlURL = getClass().getResource("/view/login.fxml");
 
         if (fxmlURL == null) {
             throw new IllegalStateException(
-                "Fichier main.fxml introuvable dans src/view/"
+                "Fichier login.fxml introuvable dans src/view/"
             );
         }
 
         Parent root = FXMLLoader.load(fxmlURL);
 
-        Scene scene = new Scene(root, 1100, 700);
+        Scene scene = new Scene(root, 520, 620);
 
         URL cssURL = getClass().getResource("/css/style.css");
 
@@ -32,9 +32,9 @@ public class Main extends Application {
             scene.getStylesheets().add(cssURL.toExternalForm());
         }
 
-        stage.setTitle("Kaftan Studio");
-        stage.setMinWidth(900);
-        stage.setMinHeight(600);
+        stage.setTitle("Kaftan Studio | Administration");
+        stage.setMinWidth(480);
+        stage.setMinHeight(560);
         stage.setScene(scene);
         stage.show();
     }

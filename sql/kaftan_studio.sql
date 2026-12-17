@@ -37,3 +37,13 @@ INSERT INTO caftan(nom,couleur,taille,prix_jour,image) VALUES
 INSERT INTO client(nom,telephone,email) VALUES
 ('Salma Benali','0612345678','salma@mail.com'),
 ('Imane Alaoui','0698765432','imane@mail.com');
+
+CREATE TABLE IF NOT EXISTS utilisateur (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  mot_de_passe VARCHAR(255) NOT NULL,
+  code_reset CHAR(64) NULL,
+  expiration_code DATETIME NULL,
+  tentatives_code INT NOT NULL DEFAULT 0,
+  date_creation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
