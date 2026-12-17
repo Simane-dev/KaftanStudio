@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.kaftanstudio.controller.AuthController"
+           styleClass="auth-root">
+    <VBox maxWidth="410" spacing="13" styleClass="auth-card">
+        <padding>
+            <Insets top="32" right="36" bottom="30" left="36"/>
+        </padding>
+
+        <VBox spacing="4" styleClass="auth-brand">
+            <Label text="KAFTAN" styleClass="auth-logo"/>
+            <Label text="S T U D I O" styleClass="auth-subtitle"/>
+            <Label text="LOCATION DE CAFTANS" styleClass="auth-brand-caption"/>
+        </VBox>
+
+        <Separator styleClass="auth-separator"/>
+
+        <Label fx:id="lblTitre" text="Connexion administrateur"
+               styleClass="auth-title" wrapText="true"/>
+        <Label fx:id="lblInfo" text="Connectez-vous pour accéder à votre espace de gestion."
+               styleClass="auth-info" wrapText="true"/>
+
+        <VBox spacing="6">
+            <Label text="Adresse e-mail" styleClass="auth-label"/>
+            <TextField fx:id="tfEmail" promptText="admin@exemple.com"
+                       styleClass="auth-field"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Mot de passe" styleClass="auth-label"/>
+            <PasswordField fx:id="pfPassword" promptText="Votre mot de passe"
+                           styleClass="auth-field"/>
+        </VBox>
+
+        <PasswordField fx:id="pfConfirm" promptText="Confirmer le mot de passe"
+                       visible="false" managed="false" styleClass="auth-field"/>
+
+        <Button fx:id="btnAction" text="Se connecter" onAction="#handleAction"
+                maxWidth="Infinity" styleClass="auth-button"/>
+
+        <Hyperlink fx:id="linkForgot" text="Mot de passe oublié ?"
+                   onAction="#ouvrirRecuperation" styleClass="auth-link"/>
+
+        <Hyperlink fx:id="linkCreateSecond" text="Créer le deuxième compte administrateur"
+                   onAction="#ouvrirCreationDeuxieme" visible="false" managed="false"
+                   styleClass="auth-link"/>
+
+        <Label text="ESPACE ADMINISTRATION SÉCURISÉ"
+               styleClass="auth-footer"/>
+    </VBox>
+</StackPane>
