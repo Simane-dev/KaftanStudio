@@ -26,11 +26,14 @@ public class Main extends Application {
 
         Scene scene = new Scene(root, 520, 620);
 
-        URL cssURL = getClass().getResource("/css/style.css");
+       URL cssURL = getClass().getResource("/css/style.css");
 
-        if (cssURL != null) {
-            scene.getStylesheets().add(cssURL.toExternalForm());
-        }
+if (cssURL != null) {
+    scene.getStylesheets().add(cssURL.toExternalForm());
+    System.out.println("CSS chargé : " + cssURL);
+} else {
+    System.out.println("ERREUR : style.css introuvable !");
+}
 
         stage.setTitle("Kaftan Studio | Administration");
         stage.setMinWidth(480);
